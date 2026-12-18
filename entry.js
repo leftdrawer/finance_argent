@@ -40,8 +40,27 @@ function openView(result){
 window.addEventListener('message',event=>{
   if(!waiting||event.source!==frame.contentWindow||event.origin!==api)return;
   const code=event.data?.viewStatus;
-  if(code===403)return problem('이 계정에는 열람 권한이 없습니다. 등록된 계정을 선택해 주세요.');
-  if(code===503)return problem('자료를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.');
+  if(code===403||code===503){
+    const reason=event.data.reason;
+    const messages={
+      account:'이 계정에는 열람 권한이 없습니다. 등록된 계정을 선택해 주세요.',
+      time:'로그인 유효 시간이 지났습니다. 다시 로그인해 주세요.',
+      origin:'지출노트 원래 주소에서 다시 열어 주세요.',
+      nonce:'로그인 요청을 확인할 수 없습니다. 새로고침 후 다시 로그인해 주세요.',
+      identity:'Google에서 인증한 이메일을 확인할 수 없습니다.',
+      client:'Google 로그인 설정을 확인할 수 없습니다.',
+      certs:'서버에서 Google 인증서를 받지 못했습니다. 잠시 후 다시 시도해 주세요.',
+      key:'서버에서 Google 인증서를 읽지 못했습니다.',
+      kid:'Google 서명 키를 찾지 못했습니다. 잠시 후 다시 시도해 주세요.',
+      signature:'Google 로그인 서명을 확인할 수 없습니다.',
+      issuer:'로그인 정보의 발급처를 확인할 수 없습니다.',
+      form:'로그인 요청을 읽지 못했습니다.',
+      format:'Google 로그인 정보를 읽지 못했습니다.',
+      config:'조회 서버의 설정을 확인할 수 없습니다.',
+      view:'저장된 조회 자료를 열지 못했습니다.'
+    };
+    return problem(Object.hasOwn(messages,reason)?messages[reason]+' ['+reason+']':'로그인을 확인할 수 없습니다. 새로고침 후 다시 시도해 주세요.');
+  }
   if(code!==200)return;
   clearTimeout(timer);
   waiting=false;
