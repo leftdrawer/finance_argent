@@ -5,21 +5,20 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com https://argent-gate-b34d9a.phlogos1.workers.dev; connect-src https://accounts.google.com/gsi/; img-src data: https://*.googleusercontent.com; form-action https://argent-gate-b34d9a.phlogos1.workers.dev/view">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com https://argent-gate-b34d9a.phlogos1.workers.dev; connect-src https://accounts.google.com/gsi/; img-src 'self' data: https://*.googleusercontent.com; form-action https://argent-gate-b34d9a.phlogos1.workers.dev/view">
   <title>지출노트</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/png" sizes="16x16" href="ribbon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="ribbon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="ribbon-48.png">
+  <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="ribbon-180.png">
   <link rel="stylesheet" href="theme.css?v=3cc115a6e944">
-  <link rel="stylesheet" href="entry.css?v=5b3f4c3535df">
+  <link rel="stylesheet" href="entry.css?v=bb822c7c9daa">
   <script src="entry.js?v=e13451f7cf12" defer></script>
 </head>
 <body>
   <main id="gate">
     <section>
-      <svg aria-hidden="true" viewBox="0 0 128 52" fill="none" stroke-linecap="round">
-        <path d="M5 21H33C65 21 61 6 93 6H123" stroke="var(--sky)" stroke-width="9"/>
-        <path d="M5 29H37C64 29 66 25 94 25H123" stroke="var(--blue)" stroke-width="5"/>
-        <path d="M5 35H30C64 35 61 46 94 46H123" stroke="var(--ember)" stroke-width="4"/>
-      </svg>
+      <img class="ribbon" src="ribbon-256.png" width="96" height="96" alt="">
       <h1>지출노트</h1>
       <p>등록된 Google 계정으로 로그인하세요.</p>
       <div id="google"></div>
