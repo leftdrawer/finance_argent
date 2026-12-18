@@ -64,6 +64,13 @@ function initialize(){
     clearTimeout(timer);
     get('status').textContent='';
     get('retry').hidden=true;
+    timer=setTimeout(()=>{
+      const button=get('google').querySelector('iframe');
+      if(!waiting&&!get('gate').hidden&&(!button||button.getBoundingClientRect().height<20)){
+        get('google').replaceChildren();
+        problem('Google 로그인 버튼이 열리지 않았습니다. 잠시 후 다시 시도해 주세요.');
+      }
+    },8000);
   }catch{googleError();}
 }
 if(top===self){
